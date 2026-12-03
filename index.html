@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no" />
+    <meta name="theme-color" content="#1b1f24" />
+    <title>WebCar — carreras con el ratón</title>
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🏎️</text></svg>" />
+  </head>
+  <body>
+    <div id="app"></div>
+
+    <div id="vignette"></div>
+    <div id="flash"></div>
+    <div id="slowmo-text"></div>
+    <div id="steer-hint" hidden></div>
+    <div id="demo-banner" hidden><b>DEMO</b> · <span data-i18n="demoBanner"></span></div>
+
+    <div id="hud" hidden>
+      <div class="hud-box speed">
+        <span id="hud-speed">0</span><small>km/h</small>
+        <div class="bar"><div id="hud-bar"></div></div>
+      </div>
+      <div class="hud-box dist">
+        <span id="hud-dist">0 m</span>
+        <small><span data-i18n="hudBest">récord</span> <b id="hud-best">0 m</b></small>
+      </div>
+    </div>
+
+    <button id="lang" class="corner-btn" data-i18n-label="language">ES</button>
+    <button id="mute" class="corner-btn" data-i18n-label="mute">🔊</button>
+
+    <section id="menu" class="overlay">
+      <div class="card">
+        <h1>WEB<span>CAR</span></h1>
+        <p id="menu-ask" class="ask" data-i18n="demoAsk" hidden></p>
+        <p class="lead" data-i18n="lead"></p>
+        <ul class="howto">
+          <li data-i18n-html="howtoSteer"></li>
+          <li data-i18n-html="howtoBrake"></li>
+          <li data-i18n="howtoRules"></li>
+          <li data-i18n-html="howtoKeys"></li>
+        </ul>
+        <button id="btn-start" class="btn" data-i18n="start"></button>
+        <p id="menu-best" class="muted"></p>
+        <p class="muted" data-i18n-html="orEnter"></p>
+      </div>
+    </section>
+
+    <section id="gameover" class="overlay" hidden>
+      <div class="card">
+        <h2 id="go-cause"></h2>
+        <p id="go-record" class="record" data-i18n="newRecord" hidden></p>
+        <div class="results">
+          <div><small data-i18n="distance"></small><b id="go-dist">0 m</b></div>
+          <div><small data-i18n="best"></small><b id="go-best">0 m</b></div>
+        </div>
+        <button id="btn-retry" class="btn" data-i18n="retry"></button>
+        <p class="muted" data-i18n-html="orEnter"></p>
+      </div>
+    </section>
+
+    <section id="pause" class="overlay" hidden>
+      <div class="card"><h2 data-i18n="paused"></h2><p class="muted" data-i18n="clickToContinue"></p></div>
+    </section>
+
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
